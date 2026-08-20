@@ -1,5 +1,6 @@
 const extractHashtags = (post) => {
-  // Your code here
+  const words = post.split(" ");
+  return words.filter((word) => word.startsWith("#"));
 }
 
 console.log(extractHashtags("Love this #coding bootcamp! #javascript #WebDev"));

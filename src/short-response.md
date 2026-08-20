@@ -28,7 +28,7 @@ In your response, make sure to cover the following details:
 
 ### Response 1
 
-Your response...
+An **expression** is any piece of code that produces a value when it runs, as opposed to a statement which just performs an action without necessarily giving something back. A function call is an expression because calling it, like `double(5)`, evaluates to whatever value that function returns, so you can use the call itself in place of a value, like assigning it to `result`. What value a function call resolves to is determined entirely by its `return` statement, whatever comes after `return` is the value the call evaluates to. If a function doesn't have a `return` statement, or the code exits before hitting one, the function call resolves to `undefined` by default, since JavaScript has to give the call some value even if the function never explicitly provided one.
 
 ---
 
@@ -76,40 +76,40 @@ console.log(userProfile); // reuben ogbonna (RO) - Age: 24
 ```
 Callstack: (recent calls at the top)
 ---------------------------
-[           ]
-[           ]
-[           ]
-[           ]
+[ getFirstLetter(first) ]
+[ extractInitials(...) ]
+[ buildProfile(...) ]
+[ global ]
 
 
 Variables by Scope:
 ---------------------------
 Global Scope:
-- buildProfile = ?
-- createFullName = ?
-- extractInitials = ?
-- getFirstLetter = ?
-- userProfile = ?
+- buildProfile = function
+- createFullName = function
+- extractInitials = function
+- getFirstLetter = function
+- userProfile = waiting
 
 buildProfile() scope:
-- firstName = ?
-- lastName = ?
-- age = ?
-- fullName = ?
-- initials = ?
-- bio = ?
+- firstName = "reuben"
+- lastName = "ogbonna"
+- age = 24
+- fullName = "reuben ogbonna"
+- initials = waiting
+- bio = undefined
 
 createFullName() scope:
-- (list any parameters/variables)
+- (already returned, no longer on the stack)
 
 extractInitials() scope:
-- first = ?
-- last = ?
-- firstInitial = ?
-- lastInitial = ?
+- first = "reuben"
+- last = "ogbonna"
+- firstInitial = waiting
+- lastInitial = undefined
 
 getFirstLetter() scope:
-- name = ?
+- name = "reuben"
 ```
 
 ---
@@ -147,7 +147,7 @@ console.log(count);
 
 ### Response 3
 
-Your response...
+Example A logs `1`, while Example B logs `0`. In Example A, `incrementA` doesn't declare its own `count`, so when it runs `count = count + 1`, it's reaching outside its own scope into the outer scope to find `count` there and reassigning that same variable, which is why the change persists after the function runs. In Example B, `incrementB` declares its own local `count` with `let count = 0`, which shadows the outer `count` entirely, so the increment inside the function only affects that local variable, not the outer one. Once the function finishes, that local `count` disappears, leaving the outer `count` untouched at `0`.
 
 ---
 
@@ -173,7 +173,7 @@ Which approach would you choose and why? In your answer, identify at least one p
 
 ### Response 4
 
-Your response...
+I'd choose Approach B. Approach A has a bug where if `nameToRemove` isn't actually in the array, `indexOf` returns `-1`, and `splice(-1, 1)` doesn't fail loudly, it just removes the last element in the array instead, silently corrupting your data in a way that's hard to catch. Approach A also mutates the original array directly, which can cause unexpected side effects elsewhere in the code if something else still holds a reference to it. Approach B avoids both issues since it builds a brand new array by only keeping students that don't match, so a missing name just results in no changes rather than accidentally deleting the wrong student, and the original array stays untouched. The tradeoff is that Approach B is a bit more verbose and creates a new array in memory instead of modifying in place, but the safety is usually worth it.
 
 ---
 
@@ -183,9 +183,9 @@ Label the basic array methods below with a 1-sentence description of what they d
 
 ### Response 5
 
-- `push(value)` - ???
-- `pop()` - ???
-- `shift()` - ???
-- `unshift(value)` - ???
-- `splice(index, deleteCount)` - ???
-- `slice(start, end)` - ???
+- `push(value)` - Adds an item to the end of the array `(mutating)`
+- `pop()` - Removes and returns the last item in the array `(mutating)`
+- `shift()` - Removes and returns the first item in the array `(mutating)`
+- `unshift(value)` - Adds an item to the beginning of the array `(mutating)`
+- `splice(index, deleteCount)` - Removes (and/or inserts) items at a specific index `(mutating)`
+- `slice(start, end)` - Returns a shallow copy of a portion of the array `(non-mutating)`

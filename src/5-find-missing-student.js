@@ -1,5 +1,10 @@
 const findMissingStudent = (yesterday, today) => {
-  // Your code here
+  for (const student of yesterday) {
+    if (!today.includes(student)) {
+      return student;
+    }
+  }
+  return "";
 }
 
 console.log(findMissingStudent(
